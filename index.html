@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritma Greedy Penukaran Uang</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <h2>💰 Greedy Money Changer</h2>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container grid">
+
+            <div class="left">
+                <h1>Simulasi Algoritma Greedy Penukaran Uang</h1>
+
+                <p>
+                    Website ini digunakan untuk mensimulasikan cara kerja algoritma greedy
+                    dalam menentukan pecahan uang berdasarkan nominal dan daftar pecahan
+                    yang dimasukkan oleh pengguna.
+                </p>
+
+                <div class="card glass">
+                    <h3>Apa itu Algoritma Greedy?</h3>
+                    <p>
+                        Algoritma greedy adalah metode penyelesaian masalah dengan memilih
+                        pilihan terbaik pada setiap langkah. Pada kasus penukaran uang,
+                        sistem akan memilih pecahan terbesar terlebih dahulu, lalu lanjut
+                        ke pecahan berikutnya sampai nominal habis atau tidak bisa ditukar lagi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="card glass">
+                    <h2>Masukkan Data Penukaran</h2>
+
+                    <label for="nominal">Nominal Uang</label>
+                    <input type="number" id="nominal" placeholder="Contoh: 186000">
+
+                    <p class="preview-title">Preview Nominal:</p>
+                    <h3 id="preview">Rp 0</h3>
+
+                    <label for="pecahanInput">Input Pecahan Uang</label>
+                    <textarea
+                        id="pecahanInput"
+                        rows="3"
+                        placeholder="Contoh: 100000,50000,20000,10000,5000,2000,1000,500,200,100"
+                    >100000,50000,20000,10000,5000,2000,1000,500,200,100</textarea>
+
+                    <p class="preview-title">Preview Pecahan:</p>
+                    <div class="badges" id="daftarPecahan"></div>
+
+                    <button onclick="hitungGreedy()">Hitung Penukaran</button>
+                    <button class="btn-reset" onclick="resetSemua()">Reset</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container result-section" id="hasilSection">
+        <div class="result-card">
+            <h2>Hasil Penukaran</h2>
+
+            <div class="summary">
+                <div>
+                    <p>Nominal Awal</p>
+                    <h3 id="nominalAwal">Rp 0</h3>
+                </div>
+
+                <div>
+                    <p>Total Pecahan</p>
+                    <h3 id="totalPecahan">0 lembar/koin</h3>
+                </div>
+
+                <div>
+                    <p>Sisa Uang</p>
+                    <h3 id="sisaUang">Rp 0</h3>
+                </div>
+            </div>
+
+            <h3>Daftar Pecahan yang Dipakai</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pecahan Uang</th>
+                        <th>Jumlah</th>
+                        <th>Total Nilai</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelHasil">
+                </tbody>
+            </table>
+
+            <h3 class="mt">Animasi Langkah-Langkah Algoritma Greedy</h3>
+            <p>Klik tombol di bawah untuk melihat proses greedy berjalan satu per satu.</p>
+
+            <button onclick="mulaiSimulasi()">Mulai Simulasi</button>
+            <button class="btn-reset" onclick="resetSimulasi()">Reset Simulasi</button>
+
+            <div id="simulasiContainer"></div>
+            <div id="statusSimulasi"></div>
+
+            <div class="kesimpulan">
+                Kesimpulan: Algoritma greedy memilih pecahan terbesar terlebih dahulu.
+                Setiap pecahan yang dipilih akan mengurangi sisa uang, lalu proses dilanjutkan
+                ke pecahan berikutnya sampai tidak bisa ditukar lagi.
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="card glass alur">
+            <h2>Alur Kerja Algoritma</h2>
+            <ol>
+                <li>User memasukkan nominal uang.</li>
+                <li>User memasukkan daftar pecahan uang.</li>
+                <li>Sistem mengurutkan pecahan dari terbesar ke terkecil.</li>
+                <li>Algoritma memilih pecahan terbesar yang tidak melebihi sisa uang.</li>
+                <li>Sisa uang dikurangi berdasarkan pecahan yang dipilih.</li>
+                <li>Proses diulang sampai sisa uang bernilai 0 atau tidak bisa ditukar lagi.</li>
+                <li>Hasil penukaran ditampilkan ke halaman web.</li>
+            </ol>
+        </div>
+    </section>
+
+    <footer>
+        <p>Dibuat untuk simulasi algoritma greedy pada kasus penukaran uang.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
